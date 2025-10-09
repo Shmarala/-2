@@ -1,4 +1,5 @@
 #include <iostream>
+#include <Windows.h>
 /*
 double Plus(double a, double b)
 {
@@ -21,6 +22,7 @@ double Delenie(double a, double b)
 	return a / b;
 }
 */
+/*
 void SetArray1(double array[], int size, int randSize)
 {
 	for (int i = 0; i < size; i++)
@@ -64,10 +66,410 @@ void Zamena(double array[], double array2[])
 	}
 	return;
 }
+*/
+/*
+void Setarr(int arr[], int size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		arr[i] = rand() % 100;
+	}
+	return;
+}
+void Setarr(bool arr[], int size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		arr[i] = rand() % 2;
+	}
+	return;
+}
+void Setarr(char arr[], int size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		arr[i] = 'A' + rand() % 66 + 100;
+	}
+	return;
+}
+void Printarr(int arr[], int size)
+{
+	
+	for (int i = 0; i < size; i++)
+	{
+		std::cout << arr[i] << " ";
+	}
+	std::cout << "\n";
+	return;
+}
+void Printarr(bool arr[], int size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		std::cout << arr[i] << " ";
+	}
+	std::cout << "\n";
+	return;
+	
+}
+void Printarr(char arr[], int size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		std::cout << arr[i] << " ";;
+	}
+	std::cout << "\n";
+	return;
+	
+}
+*/
+template<typename Type>
+Type Sum(Type a, Type b)
+{
+	return a + b;
+}
+int Fak(int N)
+{
+	if (N < 0)
+	{
+		return 0;
+	}
+	if (N == 0)
+	{
+		return 1;
+	}
+	else
+	{
+		return N * Fak(N - 1);
+	}
+}
+int Printfrukt(double array[], int i = 0)
+{
+	system("cls");
+	int choose = 0;
+	std::cout << "\nСписок фруктовых соков: \n";
+	std::cout << "1 Яблочный 1л: " << array[i] << " рублей";
+	i++;
+	std::cout << "\n2 Апельсиновый 1л: " << array[i] << " рублей";
+	i++;
+	std::cout << "\n3 Абрикосовый 1л: " << array[i] << " рублей";
+	i++;
+	std::cout << "\n4 Грушевый 1л: " << array[i] << " рублей";
+	std::cin >> choose;
+	return choose;
+}
+int Printovosh(double array[], int i = 0)
+{
+	system("cls");
+	int choose = 0;
+	std::cout << "\nСписок овощных соков: \n";
+	std::cout << "1 Томатный 1л: " << array[i] << " рублей";
+	i++;
+	std::cout << "\n2 Луковый 1л: " << array[i] << " рублей";
+	i++;
+	std::cout << "\n3 Огуречный 1л: " << array[i] << " рублей";
+	std::cin >> choose;
+	return choose;
+}
+int Printchai(double array[], int i = 0)
+{
+	system("cls");
+	int choose = 0;
+	std::cout << "\nСписок чаёв: \n";
+	std::cout << "1 Чесночный 1л: " << array[i] << " рублей";
+	i++;
+	std::cout << "\n2 Петрушевый 1л: " << array[i] << " рублей";
+	std::cin >> choose;
+	return choose;
+}
+int Choose()
+{
+	int choose1 = 0;
+	system("cls");
+	std::cout << "Welcome в Соки Тимофея\n";
+	std::cout << "Скидка 13% при покупке от 600 рублей\n";
+	std::cout << "Что хотите приобрести?\n 1. Фруктовые соки\n 2. Овощные соки\n 3. Чаи\n";
+	std::cin >> choose1;
+	return choose1;
+}
+int Litrov()
+{
+	int choosel = 0;
+	system("cls");
+	std::cout << "\nСколко литров вы хотите купить? ";
+	std::cin >> choosel;
+	return choosel;
+}
+void Again()
+{
+	system("cls");
+	std::cout << "Попробуйте снова\n";
+	system("pause");
+	return;
+}
+void niaM()
+{
+	double totalsum = 0;
+	while (true)
+	{
+		double fru[4]{ 130.99, 149.99, 170, 200.99 }, ovosh[3]{ 190.99, 99.99, 140 }, chai[2]{ 30, 40 };
+		int choose = 0, choosel = 0, i =0, choosefru =0, chooseovosh = 0, choosechai = 0;
+		
+		while (true)
+		{
+			choose = Choose();
+			int litraj = 0;
+			if (choose == 1)
+			{
+				choosefru = Printfrukt(fru);
+				if (choosefru == i+1)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = fru[i] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (fru[i] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << fru[i] * litraj << " рублей\n";
+						}
+					}
 
+				}
+				else if (choosefru == i+ 2)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = fru[i + 1] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (fru[i + 1] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << fru[i + 1] * litraj << " рублей\n";
+						}
+					}
+				}
+				else if (choosefru == 3)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = fru[i + 2] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (fru[i + 2] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << fru[i + 2] * litraj << " рублей\n";
+						}
+					}
+				}
+				else if (choosefru == 4)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = fru[i + 3] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (fru[i + 3] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << fru[i + 3] * litraj << " рублей\n";
+						}
+					}
+				}
+				else
+				{
+					break;
+				}
+				break;
+			}
+			else if (choose == 2)
+			{
+				chooseovosh =Printovosh(ovosh);
+				if (chooseovosh == i + 1)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = ovosh[i] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (ovosh[i] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << ovosh[i] * litraj << " рублей\n";
+						}
+					}
+
+				}
+				else if (chooseovosh == i + 2)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = ovosh[i + 1] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (ovosh[i + 1] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << ovosh[i + 1] * litraj << " рублей\n";
+						}
+					}
+				}
+				else if (chooseovosh == 3)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = ovosh[i + 2] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (ovosh[i + 2] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << ovosh[i + 2] * litraj << " рублей\n";
+						}
+					}
+				}
+				else
+				{
+					break;
+				}
+				break;
+			}
+			else if (choose == 3)
+			{
+				choosechai = Printchai(chai);
+				if (choosechai == i + 1)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else
+					{
+						totalsum = chai[i] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (chai[i] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << chai[i] * litraj << " рублей\n";
+						}
+					}
+
+				}
+				else if (choosechai == i + 2)
+				{
+					litraj = Litrov();
+					if (litraj < 0)
+					{
+						break;
+					}
+					else if (litraj >= 3)
+					{
+						totalsum = (chai[i + 1] * litraj) * 0.95;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (chai[i] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << chai[i] * litraj << " рублей\n";
+						}
+					}
+					else
+					{
+						totalsum = chai[i] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас" << (chai[i+1] * litraj) * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас" << chai[i+1] * litraj << " рублей\n";
+						}
+					}
+				}
+				else
+				{
+					break;
+				}
+				break;
+				break;
+			}
+			else
+			{
+				Again();
+				break;
+			}
+
+		}
+		std::cout << "\nХотите выйти? \n1 da \n2 net ";
+		std::cin >> choose;
+		if (choose == 1)
+		{
+			break;
+		}
+		else if (choose == 2)
+		{
+
+			continue;
+		}
+		else
+		{
+			break;
+		}
+	}
+}
 int main()
 {
-	setlocale(LC_ALL, "ru");
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
 	srand(time(NULL));
 	/*
 	int c = 8;
@@ -377,6 +779,7 @@ int main()
 		std::cout << "\nНеправильный ввод!";
 	}
 	*/
+	/*
 	double a = 0;
 	const int sizemas = 6;
 	double arr1[sizemas], arr2[sizemas];
@@ -388,7 +791,20 @@ int main()
 	std::cout << "\n";
 	Printarr(arr1, 6);
 	Printarr2(arr2, 6);
-	
+	*/
+	/*
+	const int size = 4;
+	int arr1[size];
+	char arr2[size];
+	bool arr3[size];
+	Setarr(arr3, size);
+	Setarr(arr2, size);
+	Setarr(arr1, size);
+	Printarr(arr3, size);
+	Printarr(arr2, size);
+	Printarr(arr1, size);
+	*/
+	niaM();
 	
 	return 0;
 	
