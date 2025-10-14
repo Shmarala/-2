@@ -155,6 +155,7 @@ int Printfrukt(double array[], int i = 0)
 	std::cout << "\n3 Абрикосовый 1л: " << array[i] << " рублей";
 	i++;
 	std::cout << "\n4 Грушевый 1л: " << array[i] << " рублей";
+	std::cout << "\n0 Назад\n";
 	std::cin >> choose;
 	return choose;
 }
@@ -168,6 +169,7 @@ int Printovosh(double array[], int i = 0)
 	std::cout << "\n2 Луковый 1л: " << array[i] << " рублей";
 	i++;
 	std::cout << "\n3 Огуречный 1л: " << array[i] << " рублей";
+	std::cout << "\n0 Назад\n";
 	std::cin >> choose;
 	return choose;
 }
@@ -179,6 +181,7 @@ int Printchai(double array[], int i = 0)
 	std::cout << "1 Чесночный 1л: " << array[i] << " рублей";
 	i++;
 	std::cout << "\n2 Петрушевый 1л: " << array[i] << " рублей";
+	std::cout << "\n0 Назад\n";
 	std::cin >> choose;
 	return choose;
 }
@@ -207,7 +210,7 @@ void Again()
 	system("pause");
 	return;
 }
-void niaM()
+void niam()
 {
 	double totalsum = 0;
 	while (true)
@@ -231,14 +234,14 @@ void niaM()
 					}
 					else
 					{
-						totalsum = fru[i] * litraj;
+						totalsum += fru[i] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (fru[i] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << fru[i] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
 
@@ -252,14 +255,14 @@ void niaM()
 					}
 					else
 					{
-						totalsum = fru[i + 1] * litraj;
+						totalsum += fru[i + 1] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (fru[i + 1] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << fru[i + 1] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
 				}
@@ -272,14 +275,14 @@ void niaM()
 					}
 					else
 					{
-						totalsum = fru[i + 2] * litraj;
+						totalsum += fru[i + 2] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (fru[i + 2] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << fru[i + 2] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
 				}
@@ -292,16 +295,20 @@ void niaM()
 					}
 					else
 					{
-						totalsum = fru[i + 3] * litraj;
+						totalsum += fru[i + 3] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (fru[i + 3] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << fru[i + 3] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
+				}
+				else if (choosefru == 0)
+				{
+					break;
 				}
 				else
 				{
@@ -321,35 +328,56 @@ void niaM()
 					}
 					else
 					{
-						totalsum = ovosh[i] * litraj;
+						totalsum += ovosh[i] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (ovosh[i] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << ovosh[i] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
 
 				}
 				else if (chooseovosh == i + 2)
 				{
+					int b =0, a = 0;
 					litraj = Litrov();
 					if (litraj < 0)
 					{
 						break;
 					}
-					else
+					else if (litraj >= 3)
 					{
-						totalsum = ovosh[i + 1] * litraj;
+						a = litraj;
+						for (b = 0; litraj >= 3; b++)
+						{
+							litraj -= 3;
+						}
+						litraj = a + b;
+						totalsum += ovosh[i + 1] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (ovosh[i + 1] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
+							std::cout << "\n Вам дали " << b << " литров в подарок";
 						}
 						else
 						{
-							std::cout << "\nС вас" << ovosh[i + 1] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
+							std::cout << "\n Вам дали " << b << " литров в подарок";
+						}
+					}
+					else
+					{
+						totalsum += ovosh[i + 1] * litraj;
+						if (totalsum >= 600)
+						{
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
+						}
+						else
+						{
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
 				}
@@ -362,16 +390,20 @@ void niaM()
 					}
 					else
 					{
-						totalsum = ovosh[i + 2] * litraj;
+						totalsum += ovosh[i + 2] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (ovosh[i + 2] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << ovosh[i + 2] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
+				}
+				else if (chooseovosh == 0)
+				{
+					break;
 				}
 				else
 				{
@@ -391,14 +423,14 @@ void niaM()
 					}
 					else
 					{
-						totalsum = chai[i] * litraj;
+						totalsum += chai[i] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (chai[i] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << chai[i] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
 
@@ -412,28 +444,32 @@ void niaM()
 					}
 					else if (litraj >= 3)
 					{
-						totalsum = (chai[i + 1] * litraj) * 0.95;
+						totalsum += (chai[i + 1] * litraj) * 0.95;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (chai[i] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << chai[i] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
 					else
 					{
-						totalsum = chai[i] * litraj;
+						totalsum += chai[i] * litraj;
 						if (totalsum >= 600)
 						{
-							std::cout << "\nС вас" << (chai[i+1] * litraj) * 0.87 << " рублей\n";
+							std::cout << "\nС вас " << totalsum * 0.87 << " рублей\n";
 						}
 						else
 						{
-							std::cout << "\nС вас" << chai[i+1] * litraj << " рублей\n";
+							std::cout << "\nС вас " << totalsum << " рублей\n";
 						}
 					}
+				}
+				else if (choosechai == 0)
+				{
+					break;
 				}
 				else
 				{
@@ -447,8 +483,10 @@ void niaM()
 				Again();
 				break;
 			}
-
 		}
+		std::cout << "\n";
+		system("pause");
+		system("cls");
 		std::cout << "\nХотите выйти? \n1 da \n2 net ";
 		std::cin >> choose;
 		if (choose == 1)
@@ -804,7 +842,7 @@ int main()
 	Printarr(arr2, size);
 	Printarr(arr1, size);
 	*/
-	niaM();
+	niam();
 	
 	return 0;
 	
