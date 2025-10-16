@@ -128,6 +128,7 @@ Type Sum(Type a, Type b)
 {
 	return a + b;
 }
+/*
 int Fak(int N)
 {
 	if (N < 0)
@@ -504,6 +505,24 @@ void niam()
 		}
 	}
 }
+*/
+void MakeMore(double *arr)
+{
+	for (int i = 0; i < 5; i++)
+	{
+		std::cout << *(arr + i) << " ";
+	}
+}
+void MakeMore2(int &num)
+{
+	num += 2;
+}
+void MySwap(int &a, int &b)
+{
+	int c = a;
+	a = b;
+	b = c;
+}
 int main()
 {
 	SetConsoleCP(1251);
@@ -842,8 +861,19 @@ int main()
 	Printarr(arr2, size);
 	Printarr(arr1, size);
 	*/
+	/*
 	niam();
+	*/
 	
+	int a = 10, b = 20;
+	std::cout << a << " " << b << "\n";
+	MySwap(a, b);
+	std::cout << a << " " << b << "\n";
+
+
+
+
+
 	return 0;
 	
 }
